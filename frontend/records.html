@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - Hospital Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="records">
+    <nav class="navbar">
+        <h1>MediCore Admin</h1>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="patients.html">Patients</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="billing.html">Billing</a>
+            <a href="records.html">Records</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2 class="page-title">Medical Records Management</h2>
+                <p class="page-copy">Document diagnoses, prescriptions, and notes tied to the right patient and doctor.</p>
+            </div>
+        </div>
+        <div class="content-grid">
+            <section class="form-container">
+                <h3>Medical Record Form</h3>
+                <p class="form-subtitle mt-1">Store clinical history and update existing visit records.</p>
+                <form id="recordsForm" class="mt-1">
+                    <input type="hidden" id="recordEditingId">
+                    <div class="form-group"><label for="recordId">Record ID</label><input type="text" id="recordId" required></div>
+                    <div class="form-group"><label for="recordPatient">Patient</label><select id="recordPatient" required></select></div>
+                    <div class="form-group"><label for="recordDoctor">Doctor</label><select id="recordDoctor" required></select></div>
+                    <div class="form-group"><label for="recordVisitDate">Visit Date</label><input type="date" id="recordVisitDate" required></div>
+                    <div class="form-group"><label for="recordDiagnosis">Diagnosis</label><textarea id="recordDiagnosis" required></textarea></div>
+                    <div class="form-group"><label for="recordPrescription">Prescription</label><textarea id="recordPrescription" required></textarea></div>
+                    <div class="form-group"><label for="recordNotes">Notes</label><textarea id="recordNotes"></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn"><span id="recordsSubmitLabel">Save</span> Record</button>
+                        <button type="button" class="btn btn-light" id="recordsResetBtn">Reset</button>
+                    </div>
+                    <div id="recordsError" class="error-msg"></div>
+                </form>
+            </section>
+            <section class="panel-card">
+                <div class="toolbar"><input type="text" id="recordsSearch" class="search-bar" placeholder="Search by record ID, patient, doctor, or diagnosis"></div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Record ID</th><th>Patient</th><th>Doctor</th><th>Visit Date</th><th>Diagnosis</th><th>Prescription</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="recordsTableBody"></tbody>
+                    </table>
+                    <p id="recordsEmpty" class="empty-state" style="display: none;">No medical records found.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

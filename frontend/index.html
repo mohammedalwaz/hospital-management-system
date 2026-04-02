@@ -3,14 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Student Management</title>
+    <title>Login - Hospital Management System</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <div class="container">
-        <h1 class="text-center mb-2">Student Management System</h1>
-        <div class="form-container">
-            <h2 class="text-center">Admin Login</h2>
+<body data-page="login">
+    <div class="auth-shell">
+        <div class="auth-panel auth-copy">
+            <span class="eyebrow">Hospital Operations</span>
+            <h1>Hospital Management System</h1>
+            <p>Manage patients, doctors, appointments, billing, and medical records from one streamlined dashboard.</p>
+            <div class="auth-highlights">
+                <div class="highlight-card">
+                    <strong>Patients</strong>
+                    <span>Centralized registration and profile tracking</span>
+                </div>
+                <div class="highlight-card">
+                    <strong>Appointments</strong>
+                    <span>Schedule visits with doctor and department mapping</span>
+                </div>
+                <div class="highlight-card">
+                    <strong>Billing</strong>
+                    <span>Track invoices, payment status, and service notes</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-panel form-container">
+            <h2 class="text-center">Administrator Login</h2>
             <form id="loginForm">
                 <div class="form-group mt-1">
                     <label for="username">Username</label>
@@ -23,7 +41,7 @@
                 <button type="submit" class="btn">Login</button>
                 <div id="loginError" class="error-msg"></div>
             </form>
-            <p class="text-center mt-1" style="font-size: 0.8rem; color: #666;">Hint: username: admin, password: admin</p>
+            <p class="helper-text">Demo access: username <strong>admin</strong>, password <strong>admin</strong></p>
         </div>
     </div>
     <script src="js/main.js"></script>

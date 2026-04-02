@@ -1,10 +1,11 @@
 {
-  "name": "student-management-system",
+  "name": "hospital-management-system",
   "version": "1.0.0",
-  "description": "A simple student management system mini-project",
+  "description": "A complete hospital management system built with Express and vanilla JavaScript",
   "main": "backend/server.js",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

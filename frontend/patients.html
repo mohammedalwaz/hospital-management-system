@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients - Hospital Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="patients">
+    <nav class="navbar">
+        <h1>MediCore Admin</h1>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="patients.html">Patients</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="billing.html">Billing</a>
+            <a href="records.html">Records</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2 class="page-title">Patient Management</h2>
+                <p class="page-copy">Register patients, maintain contact details, and keep records organized for connected workflows.</p>
+            </div>
+        </div>
+        <div class="content-grid">
+            <section class="form-container">
+                <h3>Patient Form</h3>
+                <p class="form-subtitle mt-1">Create a new patient or update an existing record.</p>
+                <form id="patientsForm" class="mt-1">
+                    <input type="hidden" id="patientEditingId">
+                    <div class="form-group"><label for="patientId">Patient ID</label><input type="text" id="patientId" required></div>
+                    <div class="form-group"><label for="patientName">Full Name</label><input type="text" id="patientName" required></div>
+                    <div class="form-group"><label for="patientAge">Age</label><input type="number" id="patientAge" min="0" required></div>
+                    <div class="form-group"><label for="patientGender">Gender</label><select id="patientGender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+                    <div class="form-group"><label for="patientBloodGroup">Blood Group</label><select id="patientBloodGroup" required><option value="">Select blood group</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option></select></div>
+                    <div class="form-group"><label for="patientPhone">Phone</label><input type="text" id="patientPhone" required></div>
+                    <div class="form-group"><label for="patientEmail">Email</label><input type="email" id="patientEmail" required></div>
+                    <div class="form-group"><label for="patientAddress">Address</label><textarea id="patientAddress" required></textarea></div>
+                    <div class="form-group"><label for="patientEmergencyContact">Emergency Contact</label><input type="text" id="patientEmergencyContact" required></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn"><span id="patientsSubmitLabel">Save</span> Patient</button>
+                        <button type="button" class="btn btn-light" id="patientsResetBtn">Reset</button>
+                    </div>
+                    <div id="patientsError" class="error-msg"></div>
+                </form>
+            </section>
+            <section class="panel-card">
+                <div class="toolbar"><input type="text" id="patientsSearch" class="search-bar" placeholder="Search by patient ID, name, email, or phone"></div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Patient ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Email</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="patientsTableBody"></tbody>
+                    </table>
+                    <p id="patientsEmpty" class="empty-state" style="display: none;">No patient records found.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

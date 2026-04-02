@@ -3,30 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Student Management</title>
+    <title>Dashboard - Hospital Management System</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="dashboard">
     <nav class="navbar">
-        <h1>Student Manager</h1>
+        <h1>MediCore Admin</h1>
         <div class="nav-links">
-            <a href="dashboard.html">Home</a>
-            <a href="add-student.html">Add Student</a>
-            <a href="view-students.html">View Students</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="patients.html">Patients</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="billing.html">Billing</a>
+            <a href="records.html">Records</a>
             <a href="#" id="logoutBtn">Logout</a>
         </div>
     </nav>
 
     <div class="container">
-        <h2>Welcome to Student Management System</h2>
-        <p class="mt-1">Use the navigation bar above to manage student records.</p>
-        <div class="form-container" style="max-width: 600px; text-align: center;">
-            <h3>Quick Links</h3>
-            <div style="display: flex; justify-content: space-around; margin-top: 1rem;">
-                <a href="add-student.html" class="btn btn-small">Register New Student</a>
-                <a href="view-students.html" class="btn btn-small" style="background-color: #2c3e50;">View All Records</a>
+        <section class="hero-panel">
+            <div>
+                <span class="eyebrow">Overview</span>
+                <h2>Hospital Operations Dashboard</h2>
+                <p class="mt-1">Track daily activity across patient care, staffing, billing, and clinical history from a single workspace.</p>
             </div>
-        </div>
+            <a href="appointments.html" class="btn btn-inline">Schedule Appointment</a>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Patients</span>
+                <strong id="patientsCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Doctors</span>
+                <strong id="doctorsCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Appointments</span>
+                <strong id="appointmentsCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Total Revenue</span>
+                <strong id="revenueCount">Rs 0</strong>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h3>Upcoming Appointments</h3>
+                        <p>Next scheduled visits across all departments.</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="upcomingAppointmentsBody"></tbody>
+                    </table>
+                    <p id="dashboardNoData" class="empty-state" style="display: none;">No appointments scheduled yet.</p>
+                </div>
+            </div>
+
+            <div class="panel-card accent-card">
+                <h3>Quick Actions</h3>
+                <p>Jump directly into the most common hospital workflows.</p>
+                <div class="quick-actions">
+                    <a href="patients.html" class="action-link">Register Patient</a>
+                    <a href="doctors.html" class="action-link">Add Doctor</a>
+                    <a href="appointments.html" class="action-link">Book Visit</a>
+                    <a href="billing.html" class="action-link">Generate Bill</a>
+                    <a href="records.html" class="action-link">Update Records</a>
+                </div>
+                <div class="insight-strip">
+                    <span>Pending bills</span>
+                    <strong id="pendingBillsCount">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-card">
+            <div class="section-head">
+                <div>
+                    <h3>System Modules</h3>
+                    <p>Each area is designed around the same straightforward workflow as the reference project, expanded for hospital operations.</p>
+                </div>
+            </div>
+            <div class="module-grid">
+                <a href="patients.html" class="module-card">
+                    <h4>Patient Management</h4>
+                    <p>Create, edit, search, and review patient profiles.</p>
+                </a>
+                <a href="doctors.html" class="module-card">
+                    <h4>Doctor Management</h4>
+                    <p>Maintain staff details, departments, and availability.</p>
+                </a>
+                <a href="appointments.html" class="module-card">
+                    <h4>Appointments</h4>
+                    <p>Schedule visits with linked patient and doctor records.</p>
+                </a>
+                <a href="billing.html" class="module-card">
+                    <h4>Billing</h4>
+                    <p>Issue invoices and monitor collection status.</p>
+                </a>
+                <a href="records.html" class="module-card">
+                    <h4>Medical Records</h4>
+                    <p>Store diagnosis, prescriptions, and clinical notes.</p>
+                </a>
+            </div>
+        </section>
     </div>
     <script src="js/main.js"></script>
 </body>

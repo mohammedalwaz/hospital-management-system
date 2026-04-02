@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - Hospital Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="doctors">
+    <nav class="navbar">
+        <h1>MediCore Admin</h1>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="patients.html">Patients</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="billing.html">Billing</a>
+            <a href="records.html">Records</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2 class="page-title">Doctor Management</h2>
+                <p class="page-copy">Maintain the hospital staff directory, specialties, departments, and consultation availability.</p>
+            </div>
+        </div>
+        <div class="content-grid">
+            <section class="form-container">
+                <h3>Doctor Form</h3>
+                <p class="form-subtitle mt-1">Add a doctor profile or update staff details.</p>
+                <form id="doctorsForm" class="mt-1">
+                    <input type="hidden" id="doctorEditingId">
+                    <div class="form-group"><label for="doctorId">Doctor ID</label><input type="text" id="doctorId" required></div>
+                    <div class="form-group"><label for="doctorName">Full Name</label><input type="text" id="doctorName" required></div>
+                    <div class="form-group"><label for="doctorSpecialization">Specialization</label><input type="text" id="doctorSpecialization" required></div>
+                    <div class="form-group"><label for="doctorDepartment">Department</label><input type="text" id="doctorDepartment" required></div>
+                    <div class="form-group"><label for="doctorPhone">Phone</label><input type="text" id="doctorPhone" required></div>
+                    <div class="form-group"><label for="doctorEmail">Email</label><input type="email" id="doctorEmail" required></div>
+                    <div class="form-group"><label for="doctorAvailability">Availability</label><input type="text" id="doctorAvailability" placeholder="Mon-Fri, 10:00 AM - 4:00 PM" required></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn"><span id="doctorsSubmitLabel">Save</span> Doctor</button>
+                        <button type="button" class="btn btn-light" id="doctorsResetBtn">Reset</button>
+                    </div>
+                    <div id="doctorsError" class="error-msg"></div>
+                </form>
+            </section>
+            <section class="panel-card">
+                <div class="toolbar"><input type="text" id="doctorsSearch" class="search-bar" placeholder="Search by doctor ID, name, specialization, or department"></div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Doctor ID</th><th>Name</th><th>Specialization</th><th>Department</th><th>Phone</th><th>Availability</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="doctorsTableBody"></tbody>
+                    </table>
+                    <p id="doctorsEmpty" class="empty-state" style="display: none;">No doctor records found.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

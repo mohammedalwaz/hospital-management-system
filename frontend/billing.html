@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Hospital Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="billing">
+    <nav class="navbar">
+        <h1>MediCore Admin</h1>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="patients.html">Patients</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="billing.html">Billing</a>
+            <a href="records.html">Records</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2 class="page-title">Billing System</h2>
+                <p class="page-copy">Generate invoices, connect them to appointments, and track payment status clearly.</p>
+            </div>
+        </div>
+        <div class="content-grid">
+            <section class="form-container">
+                <h3>Billing Form</h3>
+                <p class="form-subtitle mt-1">Create a bill for a patient or update a payment record.</p>
+                <form id="billingForm" class="mt-1">
+                    <input type="hidden" id="billEditingId">
+                    <div class="form-group"><label for="billId">Bill ID</label><input type="text" id="billId" required></div>
+                    <div class="form-group"><label for="billPatient">Patient</label><select id="billPatient" required></select></div>
+                    <div class="form-group"><label for="billAppointment">Appointment</label><select id="billAppointment"></select></div>
+                    <div class="form-group"><label for="billAmount">Amount</label><input type="number" id="billAmount" min="0" required></div>
+                    <div class="form-group"><label for="billStatus">Payment Status</label><select id="billStatus" required><option value="Pending">Pending</option><option value="Paid">Paid</option><option value="Overdue">Overdue</option></select></div>
+                    <div class="form-group"><label for="billPaymentMethod">Payment Method</label><select id="billPaymentMethod" required><option value="Cash">Cash</option><option value="Card">Card</option><option value="UPI">UPI</option><option value="Insurance">Insurance</option></select></div>
+                    <div class="form-group"><label for="billIssuedDate">Issued Date</label><input type="date" id="billIssuedDate" required></div>
+                    <div class="form-group"><label for="billNotes">Notes</label><textarea id="billNotes"></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn"><span id="billingSubmitLabel">Save</span> Bill</button>
+                        <button type="button" class="btn btn-light" id="billingResetBtn">Reset</button>
+                    </div>
+                    <div id="billingError" class="error-msg"></div>
+                </form>
+            </section>
+            <section class="panel-card">
+                <div class="toolbar"><input type="text" id="billingSearch" class="search-bar" placeholder="Search by bill ID, patient, status, or method"></div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Bill ID</th><th>Patient</th><th>Appointment</th><th>Amount</th><th>Status</th><th>Method</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="billingTableBody"></tbody>
+                    </table>
+                    <p id="billingEmpty" class="empty-state" style="display: none;">No billing records found.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
